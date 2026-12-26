@@ -255,3 +255,35 @@ a { color: var(--wine); text-underline-offset: 3px; }
 .article iframe[title="PDF"] { height: 80vh; }
 .article img[src$="banners/logo.png"] { float: right; margin: 0 0 16px 24px; }
 .article-nav a:last-child:first-child { margin-left: 0; text-align: left; }
+
+/* The 3D castle on the homepage (js/castle.js). Its height is the length of the walk. */
+.castle { display: none; }
+.has-castle .castle { --bar: 84px; display: block; position: relative; height: 1150vh; background: var(--ink); }
+.has-castle .top { position: sticky; top: 0; }
+.has-castle .hero, .has-castle #online { scroll-margin-top: 84px; }
+.castle-view { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)); overflow: hidden; }
+.castle canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+.castle .is-ready canvas { opacity: 1; }
+.castle .is-opening canvas { opacity: 0; transition: opacity .35s; }
+.castle-start { position: absolute; left: var(--gutter); bottom: 100px; max-width: 430px; color: #fff; text-shadow: 0 1px 12px #2a1119, 0 0 3px #2a1119; transition: opacity .4s, visibility .4s; }
+.castle-view:not(.at-start) .castle-start { opacity: 0; visibility: hidden; }
+.castle-start p { margin: 0; }
+.castle-start .castle-title { margin-bottom: 8px; font-size: clamp(40px, 5vw, 60px); font-weight: 800; line-height: 1; }
+.castle-bar { position: absolute; inset: auto var(--gutter) 24px; display: flex; align-items: center; gap: 10px; }
+.castle-bar button { width: 48px; height: 48px; border: 2px solid #fff; border-radius: 6px; background: rgb(42 17 25 / .75); color: #fff; font-family: inherit; font-size: 28px; font-weight: 700; line-height: 1; cursor: pointer; }
+.castle-bar button:hover { background: var(--wine); }
+.castle-bar .cta { display: flex; align-items: center; justify-content: center; }
+.castle-bar .cta[hidden] { display: none; }
+.castle-skip { margin-left: auto; padding: 11px 14px; border-radius: 6px; background: rgb(42 17 25 / .75); color: #fff; }
+.castle-bar :focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+.for-touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .for-keys { display: none; } .for-touch { display: block; } }
+@media (max-width: 999px) { .has-castle .castle { --bar: 72px; } }
+@media (max-width: 620px) {
+  .castle-bar { flex-wrap: wrap; bottom: 14px; }
+  .castle-bar .cta { flex: 1; justify-content: center; text-align: center; }
+  .castle-skip { width: 100%; margin: 0; text-align: center; order: 1; }
+  .castle-start { bottom: 140px; right: var(--gutter); }
+}
+@media (prefers-reduced-motion: reduce) { .castle canvas, .castle-start { transition: none !important; } }
+@media print { .has-castle .castle { display: none; } }

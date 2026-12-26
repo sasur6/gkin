@@ -116,5 +116,6 @@
     var dates = upcoming(parse(html), 3);
     box.hidden = !dates.length;
     if (dates.length) box.querySelector('.wrap').innerHTML = render(dates, texts);
+    document.dispatchEvent(new Event('gkin:roster'));
   }).catch(function () {});
 })(typeof globalThis !== 'undefined' ? globalThis : window);

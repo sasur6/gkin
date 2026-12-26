@@ -22,6 +22,11 @@
       ["Documenten", "/nl/documenten.html", "Lijst van GKIN documenten, zoals Privacyverklaring, Jaarrekening en ANBI"],
       ["Kerkactiviteiten", "/nl/kerkactiviteiten.html", "Lijst van kerkactiviteiten"]
     ],
+    "castle": {
+      "label": "Wandel door de GKIN", "title": "Kom binnen", "hint": "Scroll, of loop met de pijltjestoetsen: ↑ vooruit, ↓ terug. Elke muur is een pagina. Klik erop om die te openen.",
+      "touch": "Veeg omhoog om naar binnen te lopen. Elke muur is een pagina. Tik erop om die te openen.",
+      "open": "Open", "read": "Lees verder", "forward": "Vooruit", "back": "Terug", "skip": "Naar de gewone homepage"
+    },
     "welcome": "Welkom bij de GKIN",
     "intro": "De Gereja Kristen Indonesia Nederland (GKIN) of Indonesisch-Nederlands Christelijke Kerk manifesteert zich sinds 7 juli 1985 als een kerk in Nederland met het doel het Evangelie van Jezus Christus te verkondigen en pastorale zorg te bieden, in het bijzonder aan onze broeders en zusters uit Indonesië.",
     "heroAlt": "Kerkdienst in de Marcuskerk in Den Haag", "servicePhoto": "/images/slider2/20221001-Marcuskerk-org.jpg",
@@ -52,6 +57,11 @@
       ["Dokumen", "/id/dokumen.html", "GKIN Privacy statement, Laporan keuangan, ANBI, Roadmap dll."],
       ["Jadwal Kegiatan", "/id/jadwal-kegiatan.html", "Aktivitas-aktivitas gereja"]
     ],
+    "castle": {
+      "label": "Berjalan di dalam GKIN", "title": "Silakan masuk", "hint": "Gulir, atau berjalan dengan tombol panah: ↑ maju, ↓ mundur. Setiap dinding adalah satu halaman. Klik untuk membukanya.",
+      "touch": "Usap ke atas untuk masuk. Setiap dinding adalah satu halaman. Ketuk untuk membukanya.",
+      "open": "Buka", "read": "Baca selengkapnya", "forward": "Maju", "back": "Mundur", "skip": "Ke beranda biasa"
+    },
     "welcome": "Selamat Datang di GKIN",
     "intro": "Gereja Kristen Indonesia Nederland (GKIN) didewasakan sebagai gereja di Negeri Belanda pada tanggal 7 Juli 1985 dan bertujuan untuk mengabarkan Injil Yesus Kristus dan memberikan pelayanan pastoral, secara khusus kepada saudara-saudara kita dari Indonesia.",
     "heroAlt": "Kebaktian di Marcuskerk, Den Haag", "servicePhoto": "/images/slider2/20221001-Marcuskerk-org.jpg",

@@ -106,13 +106,48 @@ ${content}
 `;
 }
 
+// The 3D castle: every page in the menu is a wall. static/js/castle.js draws it from this template.
+// Without JavaScript or 3D support the section stays hidden and the page starts at the welcome.
+function castle(lang) {
+  const t = site[lang];
+  const c = t.castle;
+  const walls = t.menu.filter(([, url]) => url !== t.home).map(([title, url]) => {
+    const page = pages.get(url);
+    const name = url.match(/^\/\w+\/([\w-]+)\/index\.html$/)?.[1];
+    const li = ([small, large]) => `<li>${small ? `<b>${esc(small)}</b>` : ''}<span>${esc(large)}</span></li>`;
+    let photo = page?.photo, lines = [], text = '';
+    if (name && t.sections[name].type === 'regions') {
+      const items = t.regions.map((r) => pages.get(r));
+      photo = items[2].photo;
+      lines = items.map((p) => ['', p.title.replace(/^GKIN\s+/, '')]);
+    } else if (name) {
+      const items = inSection(lang, name);
+      photo = name === t.services ? items.find((p) => p.photo)?.photo || t.servicePhoto : items.find((p) => p.photo)?.photo;
+      lines = items.slice(0, 4).map((p) => [[day(p.date, lang), p.speaker].filter(Boolean).join(', '), p.heading]);
+    } else if (page) {
+      const links = [...page.body.matchAll(/<li>[\s\S]*?<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => ['', plain(m[1], 90)]);
+      if (/^\s*<[ou]l/.test(page.body) && links.length > 2) lines = links.slice(0, 6);
+      else text = [...page.body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => plain(m[1], 420)).find((p) => p.length > 80) || t.practicalLinks.find(([, link]) => link === url)?.[2] || '';
+    }
+    return `<article${url === t.roster ? ' data-roster-wall' : ''}><h3><a href="${url}">${esc(title)}</a></h3>${photo ? `<img src="${esc(photo)}" alt="">` : ''}${text ? `<p>${esc(text)}</p>` : ''}<ul>${lines.map(li).join('')}</ul></article>`;
+  });
+  return `<script>try { if (location.protocol !== 'file:' && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('has-castle'); } catch {}</script>
+<section class="castle" id="castle" aria-label="${esc(c.label)}" data-open="${esc(c.open)}" data-read="${esc(c.read)}"><div class="castle-view at-start"><canvas aria-hidden="true"></canvas>
+<div class="castle-start"><p class="castle-title">${esc(c.title)}</p><p class="for-keys">${esc(c.hint)}</p><p class="for-touch">${esc(c.touch)}</p></div>
+<div class="castle-bar"><button type="button" class="castle-back" aria-label="${esc(c.back)}">↓</button><button type="button" class="castle-on" aria-label="${esc(c.forward)}">↑</button><a class="cta castle-open" href="${t.roster}" hidden></a><a class="castle-skip" href="#welcome">${esc(c.skip)}</a></div>
+</div></section>
+<template id="castle-walls">${walls.join('')}</template>
+<script type="module" src="/js/castle.js" onerror="document.documentElement.classList.remove('has-castle')"></script>
+`;
+}
+
 function home(lang) {
   const t = site[lang];
   const [lead, ...rest] = inSection(lang, t.services);
   const video = lead.body.match(/https:\/\/(?:www\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)\/[^\s"<]+/)?.[0].replace(/www\.youtube-nocookie\.com\/embed\/([\w-]+).*/, 'www.youtube.com/watch?v=$1');
   const texts = { ...t.rosterTexts };
   const by = (p) => p.speaker ? `<p class="by">${esc(p.speaker)}</p>` : '';
-  const content = `<section class="hero"><div class="hero-text"><h1>${esc(t.welcome)}</h1><p>${esc(t.intro)}</p><div class="actions"><a class="cta" href="${t.roster}">${esc(t.toRoster)}</a><a class="cta ghost" href="${t.about}">${esc(t.toAbout)}</a></div></div>
+  const content = `${castle(lang)}<section class="hero" id="welcome"><div class="hero-text"><h1>${esc(t.welcome)}</h1><p>${esc(t.intro)}</p><div class="actions"><a class="cta" href="${t.roster}">${esc(t.toRoster)}</a><a class="cta ghost" href="${t.about}">${esc(t.toAbout)}</a></div></div>
 <img class="hero-photo" src="/images/hero.webp" alt="${esc(t.heroAlt)}" width="1600" height="1067" fetchpriority="high"></section>
 <section class="services" aria-labelledby="services-title" data-roster="${t.roster}" data-texts="${esc(JSON.stringify(texts))}"><div class="wrap">${GkinRoster.render(GkinRoster.upcoming(rosters[lang], 3), texts)}</div></section>
 <main id="content" class="home-content" tabindex="-1">

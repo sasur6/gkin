@@ -47,6 +47,16 @@ translation: /id/kebaktian-online/title.html
 
 **E-mail addresses** are stored encoded, against spam: `data-u` is the part before the @ and `data-d` the part after it, both in base64.
 
+## The 3D castle
+
+The homepage opens with a castle in which every page from the menu is a wall. Scroll or use the arrow keys (up is forward) to walk, and click a wall to open the page. The regular homepage follows after the last door.
+
+- `static/js/castle.js`: the castle, the route and the controls
+- `castle()` in `build.mjs`: what is written on the walls; it follows the menu in `site.json`
+- `static/js/three.min.js`: the parts of [Three.js](https://threejs.org) 0.188 (MIT licence) that the castle uses. If you use another part, bundle it again with esbuild
+
+Browsers without 3D support or JavaScript show only the regular homepage. To remove the castle, take `${castle(lang)}` out of `home()` in `build.mjs`.
+
 ## Still loaded from other sites
 
 YouTube videos, Google Maps and the Google Calendar on the activities page.
