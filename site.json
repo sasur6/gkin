@@ -4,7 +4,7 @@
     "name": "Nederlands", "home": "/index.html", "roster": "/nl/preekrooster.html", "about": "/nl/over-ons.html", "services": "diensten",
     "description": "De Gereja Kristen Indonesia Nederland (GKIN) of Indonesisch-Nederlands Christelijke Kerk",
     "menu": [
-      ["Home", "/index.html"], ["Over ons", "/nl/over-ons.html"], ["Preekrooster", "/nl/preekrooster.html"], ["Nieuws", "/nl/nieuws/index.html"],
+      ["Home", "/index.html"], ["Over ons", "/nl/over-ons.html"], ["Kerkdiensten", "/nl/preekrooster.html"], ["Nieuws", "/nl/nieuws/index.html"],
       ["Online Landelijke Eredienst", "/nl/diensten/index.html"], ["GKIN Nieuws", "/nl/gkin-nieuws.html"], ["Regio", "/nl/regio/index.html"],
       ["Documenten", "/nl/documenten.html"], ["Kerkactiviteiten", "/nl/kerkactiviteiten.html"], ["Formulieren", "/nl/formulieren.html"], ["ANBI", "/nl/anbi.html"]
     ],
@@ -17,7 +17,7 @@
     "regions": ["/nl/regio/96-gkin-tilburg.html", "/nl/regio/88-gkin-amstelveen.html", "/nl/regio/95-gkin-rotterdam-dordrecht.html", "/nl/regio/94-gkin-arnhem-nijmegen.html", "/nl/regio/93-gkin-rijswijk-den-haag.html"],
     "practicalLinks": [
       ["Tijdelijke verwijdering van GKIN Nieuws", "/nl/gkin-nieuws.html", "Alle edities van GKIN Nieuws zijn tijdelijk van gkin.org verwijderd om privacyrisico’s te beperken."],
-      ["Preekrooster", "/nl/preekrooster.html", "Lijst van kerkdiensten in alle GKIN regio's, inclusief aanvangstijden, adressen en bijzonderheden"],
+      ["Kerkdiensten", "/nl/preekrooster.html", "Lijst van kerkdiensten in alle GKIN regio's, inclusief aanvangstijden, adressen en bijzonderheden"],
       ["Formulieren", "/nl/formulieren.html", "Aanmeldingsformulier lidmaatschap en verzoekformulieren voor doop, belijdenis en huwelijk"],
       ["Documenten", "/nl/documenten.html", "Lijst van GKIN documenten, zoals Privacyverklaring, Jaarrekening en ANBI"],
       ["Kerkactiviteiten", "/nl/kerkactiviteiten.html", "Lijst van kerkactiviteiten"]
@@ -30,7 +30,7 @@
     "welcome": "Welkom bij de GKIN",
     "intro": "De Gereja Kristen Indonesia Nederland (GKIN) of Indonesisch-Nederlands Christelijke Kerk manifesteert zich sinds 7 juli 1985 als een kerk in Nederland met het doel het Evangelie van Jezus Christus te verkondigen en pastorale zorg te bieden, in het bijzonder aan onze broeders en zusters uit Indonesië.",
     "heroAlt": "Kerkdienst in de Marcuskerk in Den Haag", "servicePhoto": "/images/slider2/20221001-Marcuskerk-org.jpg",
-    "toRoster": "Bekijk het preekrooster", "toAbout": "Over ons", "online": "Online Landelijke Eredienst", "watch": "Bekijk op YouTube", "details": "Meer over deze dienst",
+    "toRoster": "Bekijk de kerkdiensten", "toAbout": "Over ons", "online": "Online Landelijke Eredienst", "watch": "Bekijk op YouTube", "details": "Meer over deze dienst",
     "earlier": "Eerdere diensten", "allServices": "Alle online diensten", "ourRegions": "Onze regio's", "practical": "Praktisch", "recent": "Laatste diensten", "links": "Overige pagina's",
     "skip": "Naar de inhoud", "more": "Meer", "filter": "Zoek op titel, naam of datum", "articleNav": "Vorige en volgende", "notFound": "Deze pagina bestaat niet", "toHome": "Naar de homepage",
     "rosterTexts": { "services": "Kerkdiensten", "online": "Ook online", "noService": "Geen eigen dienst", "route": "Route naar %s", "languages": { "N": "Nederlands", "I": "Indonesisch" } }

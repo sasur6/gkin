@@ -164,16 +164,13 @@ function home(lang) {
 function article(p) {
   const t = site[p.lang];
   const section = site[p.lang].sections[p.section];
-  const list = section && section.type !== 'regions' ? inSection(p.lang, p.section) : [];
-  const i = list.indexOf(p);
-  const nav = [list[i + 1] && `<a href="${list[i + 1].url}">← ${esc(list[i + 1].title)}</a>`, i > 0 && `<a href="${list[i - 1].url}">${esc(list[i - 1].title)} →</a>`].filter(Boolean);
   const wide = /<table/.test(p.body);
   const body = p.body.replace(/<table[\s\S]*?<\/table>/g, '<div class="scroll">$&</div>');
   const picture = p.photo && section?.type !== 'services' && !p.body.includes(p.photo) ? `<img class="photo" src="${esc(p.photo)}" alt="">` : '';
   const content = `<main id="content" class="wrap page" tabindex="-1"><h1>${esc(p.heading)}</h1>${p.speaker ? `<p class="by">${esc(p.speaker)}</p>` : ''}${section && section.type !== 'regions' && p.date ? `<p class="date"><time datetime="${p.date}">${day(p.date, p.lang)}</time></p>` : ''}
 <div class="article${wide ? ' wide' : ''}">${picture}
 ${body.trim()}
-</div>${nav.length ? `<nav class="article-nav" aria-label="${esc(t.articleNav)}">${nav.join('')}</nav>` : ''}</main>`;
+</div></main>`;
   return shell({ url: p.url, lang: p.lang, title: p.title, translation: p.translation, content });
 }
 

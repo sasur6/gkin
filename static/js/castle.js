@@ -198,34 +198,32 @@ function buildOutside() {
     torch(x, 1.6, z, 0.8);
   }
 
-  // Front wall with the gate
-  const front = new THREE.Shape([[-34, 0], [34, 0], [34, 12.6], [-34, 12.6]].map((p) => new THREE.Vector2(...p)));
+  // Church front with a pointed gable
+  const front = new THREE.Shape([[-12, 0], [12, 0], [12, 11], [0, 18], [-12, 11]].map((p) => new THREE.Vector2(...p)));
   front.holes.push(archShape(2.6, 3.4, 3.1, THREE.Path));
   add(new THREE.ExtrudeGeometry(front, { depth: 1.4, bevelEnabled: false, curveSegments: 4 }), outer, 0, 0, -1.4);
   const trim = new THREE.MeshLambertMaterial({ color: '#d8b9a6' });
   const gateCurve = new THREE.CatmullRomCurve3([[-2.6, 0], ...archPoints(2.6, 3.4, 3.1), [2.6, 0]].map(([x, y]) => new THREE.Vector3(x, y, 0.02)), false, 'catmullrom', 0);
   add(new THREE.TubeGeometry(gateCurve, 80, 0.24, 8), trim);
 
-  // Battlements and towers
-  const merlon = new THREE.BoxGeometry(1.1, 1.2, 1);
-  const merlons = [];
-  for (let x = -33; x <= 33; x += 2) if (Math.abs(Math.abs(x) - 9) > 3 && Math.abs(Math.abs(x) - 25) > 3) merlons.push([x, 13.2, -0.5]);
+  // Roof edges, tower, spire and cross
   const plain = new THREE.MeshLambertMaterial({ color: '#80666e' });
   const roof = new THREE.MeshLambertMaterial({ color: WINE });
   const lit = new THREE.MeshBasicMaterial({ color: FLAME, fog: false });
-  for (const [x, r, h] of [[-9, 3, 17], [9, 3, 17], [-25, 3.4, 15], [25, 3.4, 15]]) {
-    const tower = new THREE.CylinderGeometry(r, r * 1.06, h, 28, 1, true), uv = tower.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 20, uv.getY(i) * h);
-    add(tower, outer, x, h / 2, 0);
-    add(new THREE.CylinderGeometry(r + 0.45, r, 0.9, 28), plain, x, h, 0);
-    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; merlons.push([x + Math.sin(a) * (r + 0.05), h + 1, Math.cos(a) * (r + 0.05), a]); }
-    add(new THREE.ConeGeometry(r - 0.1, 6.5, 28), roof, x, h + 3.9, 0);
-    add(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), iron, x, h + 8, 0);
-    const flag = add(new THREE.PlaneGeometry(1.7, 0.9), new THREE.MeshBasicMaterial({ color: FLAME, side: THREE.DoubleSide }), x + 0.88, h + 8.7, 0);
-    flag.name = 'flag';
-    for (const y of [6, 10.5]) add(archPlane(0.28, 1, 0.5), lit, x, y, r * 1.06 + 0.03);
+  for (const side of [-1, 1]) {
+    add(new THREE.BoxGeometry(14.6, 0.7, 2), roof, side * 6.2, 14.65, -0.6).rotation.z = -side * Math.atan(7 / 12);
   }
-  copies(scene, merlon, plain, merlons);
+  add(new THREE.BoxGeometry(5, 10, 4), plain, 0, 17, -2.3);
+  add(new THREE.ConeGeometry(3.7, 6, 4).rotateY(Math.PI / 4), roof, 0, 25, -2.3);
+  add(new THREE.BoxGeometry(0.3, 2.2, 0.3), lit, 0, 29, -2.3);
+  add(new THREE.BoxGeometry(1.5, 0.3, 0.3), lit, 0, 29.3, -2.3);
+  add(archPlane(0.7, 1.6, 1), lit, 0, 19.2, -0.25);
+
+  // Round window and tall church windows
+  add(new THREE.CircleGeometry(1.6, 32), lit, 0, 13.6, 0.05);
+  add(new THREE.TorusGeometry(1.7, 0.2, 8, 40), trim, 0, 13.6, 0.08);
+  for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(3.2, 0.12, 0.08), iron, 0, 13.6, 0.1).rotation.z = (i * Math.PI) / 4;
+  for (const x of [-9, -6.8, 6.8, 9]) add(archPlane(0.65, 4.2, 1.2), lit, x, 2.4, 0.04);
 
   // Banners and the name above the gate
   const banner = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: texture(paint(256, 768, (g, w, h) => {
@@ -446,7 +444,7 @@ function buildWalls() {
 
 const turn = 1.0;
 const route = [
-  { x: 0, y: 2.1, z: 29, yaw: 0, pitch: 0.14 },
+  { x: 0, y: 2.1, z: 42, yaw: 0, pitch: 0.16 },
   { x: 0, y: 2.1, z: 11, yaw: 0, pitch: 0.13 },
   { x: 0, y: 2.2, z: -3, yaw: 0, pitch: 0.03 },
   ...walls.map((w) => ({ x: -w.side * 3.1, y: 2.7, z: w.z + 4, yaw: -w.side * turn, pitch: 0.04, wall: w })),
